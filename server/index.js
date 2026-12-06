@@ -18,7 +18,7 @@ const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 const os = require("os"); // Added OS module for dynamic IP detection
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID: uuidv4 } = require("crypto");
 const jwt = require("jsonwebtoken");
 const db = require("./db");
 
@@ -54,7 +54,9 @@ const upload = multer({
     if (file.mimetype.startsWith("image/")) {
       cb(null, true);
     } else {
-      cb(new Error("Only image files are allowed for thumbnails"), false);
+      const err = new Error("Only image files are allowed for thumbnails");
+      err.status = 400;
+      cb(err, false);
     }
   },
 });
@@ -449,6 +451,7 @@ app.use((err, _req, res, _next) => {
   if (err instanceof multer.MulterError) {
     return res.status(400).json({ error: `Upload error: ${err.message}` });
   }
+  if (err.status === 400) return res.status(400).json({ error: err.message });
   console.error("Unhandled error:", err);
   res.status(500).json({ error: "Internal server error" });
 });
