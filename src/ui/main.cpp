@@ -614,7 +614,8 @@ int main(int argc, char *argv[])
     QCoreApplication::setApplicationName("XaoS");
     QCoreApplication::setApplicationVersion(XaoS_VERSION);
     QCoreApplication::setOrganizationName("XaoS Project");
-    QCoreApplication::setOrganizationDomain("xaos.sourceforge.net");
+    QCoreApplication::setOrganizationDomain("xaos_project.github.io");
+    QGuiApplication::setDesktopFileName("io.github.xaos_project.XaoS");
 
     QApplication app(argc, argv);
 
